@@ -1,7 +1,7 @@
 - id: psibot-dexterous-teleop
   featured: true
-  summary: "Mapped exoskeleton-glove motion to Wuji (20 DoF) and DH01 (21 DoF) hands, combining constrained retargeting with ROS2 visualization and hardware control."
-  result_summary: "Pinocchio + NLopt retargeting; Ruckig trajectory smoothing."
+  summary: "I used Pinocchio and NLopt to match fingertip positions and pinch gestures across different hand geometries. Ruckig smoothed the joint commands sent through ROS 2."
+  result_summary: "One exoskeleton glove controlled both the 20-DoF Wuji and the 21-DoF DH01."
   title: "Exoskeleton-Glove Teleoperation for Dexterous Hands"
   subtitle: "Glove-to-hand motion retargeting · ROS2 integration"
   period: "May–Aug 2026"
@@ -19,20 +19,18 @@
     report: ""
 
 - id: psibot-ego-view
-  featured: true
-  status: "Prototype · incomplete"
-  summary: "Explored bimanual hand trajectory reconstruction from egocentric RGB video, followed by robot-motion retargeting and MuJoCo replay."
-  result_summary: "End-to-end integration remained incomplete at internship handoff."
+  featured: false
+  status: "Research Prototype"
+  summary: "I combined hand pose, camera motion and depth estimates to reconstruct both hands’ trajectories in world coordinates from egocentric RGB video. I also explored retargeting these trajectories for MuJoCo replay."
   title: "Ego-View Video-to-Robot Pipeline"
-  subtitle: "Prototype · end-to-end integration incomplete"
+  subtitle: "Bimanual trajectory reconstruction and motion retargeting"
   period: "May–Aug 2026"
   role: "Robotics engineering intern at PsiBot"
   keywords: ["Egocentric Video", "Hand Trajectories", "Motion Retargeting", "MuJoCo"]
-  one_liner: "Prototyped a pipeline for reconstructing world-frame bimanual hand trajectories from egocentric RGB video and retargeting them to robot motion for replay."
+  one_liner: "I explored how to recover both hands’ movements from a moving camera and transfer them to a robot in simulation."
   highlights:
     - "Combined hand pose estimation, camera tracking, and metric depth for hand trajectory reconstruction."
     - "Worked on robot-motion retargeting and MuJoCo replay."
-  outcome: "Incomplete prototype: end-to-end integration was not completed by the end of the internship; this was not a completed robot-learning data pipeline."
   page: "/projects/psibot-ego-view/"
   links:
     code: ""
@@ -41,8 +39,8 @@
 
 - id: libero-grootn1.6
   featured: true
-  summary: "Fine-tuned the 3B GR00T-N1.6 VLA model on four LIBERO suites, freezing the vision encoder and LLM while training the projector and diffusion decoder."
-  result_summary: "97.8% average success (782/800 episodes); four released checkpoints."
+  summary: "I fine-tuned the projector and diffusion decoder of GR00T-N1.6 (3B), keeping the vision encoder and language model frozen."
+  result_summary: "97.8% success across four LIBERO suites (782 of 800 episodes). I released all four checkpoints."
   title: "GR00T-N1.6 Fine-tuning on LIBERO"
   subtitle: "3B VLA model · PEFT training · 97.8% avg success"
   period: "2026"
@@ -62,18 +60,18 @@
 
 - id: libero-rdt
   featured: true
-  summary: "Built an RDT training and evaluation pipeline on LIBERO, with HDF5 preprocessing, cached T5-XXL embeddings, and a comparison of full fine-tuning against LoRA."
-  result_summary: "Full fine-tuning: 76–94% success by suite; LoRA: approximately 20%."
+  summary: "I compared full fine-tuning with LoRA for the Robotics Diffusion Transformer (RDT) on LIBERO. Caching T5-XXL instruction embeddings sped up training by about 30%."
+  result_summary: "Full fine-tuning achieved 76–94% success on Spatial, Object and Goal, and 38% on Long. LoRA peaked at about 20%."
   title: "RDT Fine-tuning on LIBERO"
   subtitle: "Language-conditioned manipulation (Full FT vs LoRA)"
   period: "2025"
   role: "Lead implementer (data → training → evaluation)"
   keywords: ["Imitation Learning", "Diffusion Policy", "LIBERO", "DeepSpeed", "LoRA"]
-  one_liner: "Built an end-to-end supervised fine-tuning pipeline for Robotics Diffusion Transformer (RDT) on LIBERO (HDF5 parsing, SigLIP-style vision preprocessing, T5-XXL embedding caching, DeepSpeed training, and automated checkpoint evaluation), and quantified key tradeoffs (Full FT 76–94% vs LoRA ~20%)."
+  one_liner: "I built a supervised fine-tuning pipeline for the Robotics Diffusion Transformer (RDT) on LIBERO, from HDF5 preprocessing and T5-XXL embedding caching to DeepSpeed training and automated checkpoint evaluation."
   highlights:
     - "Implemented LIBERO HDF5 → RDT input pipeline (state/action remapping, SigLIP-style image preprocessing, augmentation)"
     - "Added T5-XXL language embedding caching to avoid repeated encoding (~30% training speedup)"
-    - "Systematic comparison: Full fine-tuning reaches 76–94% (suite-dependent) while LoRA saturates around ~20%"
+    - "Full fine-tuning reached 76–94% on Spatial, Object and Goal, and 38% on Long. LoRA peaked at about 20%."
   outcome: "Identified practical bottlenecks and levers: inference dominates evaluation time (~375 ms/step, ~69%), and diffusion steps (H) + action chunk length (N) significantly affect success rate."
   page: "/projects/libero-rdt/"
   links:
@@ -83,19 +81,20 @@
 
 - id: rlinf-rdt
   featured: false
-  status: "Evaluation ready · RL fine-tuning incomplete"
-  summary: "Integrated RDT checkpoint evaluation into RLinf, adding 9-DoF joint proprioception and diffusion action sampling. PPO-style training remained blocked by action log-probability support."
+  status: "Evaluation Ready · Bottleneck Analysis"
+  summary: "I ran LIBERO rollouts in RLinf with RDT checkpoints, 9-DoF joint proprioception and diffusion-based action sampling."
+  result_summary: "I traced the PPO bottleneck to the sampler. It returns actions without the log probabilities RLinf needs to compute the policy ratio."
   title: "RDT Integration into RLinf"
-  subtitle: "Diffusion policy as an RL-compatible agent (BC eval ready)"
+  subtitle: "Checkpoint evaluation and PPO bottleneck analysis"
   period: "2026"
-  role: "Core implementer (model + env interface + evaluation)"
+  role: "Policy integration and evaluation"
   keywords: ["Reinforcement Learning", "Diffusion Policy", "RLinf", "LIBERO"]
-  one_liner: "Integrated a diffusion-based manipulation policy (RDT) into the RLinf framework by aligning observations (including joint proprioception), implementing DDPM action-chunk sampling and LIBERO action extraction, and enabling checkpoint-based evaluation; PPO-style RL fine-tuning is in progress due to diffusion log-probability requirements."
+  one_liner: "I integrated the Robotics Diffusion Transformer (RDT) into RLinf and ran LIBERO rollouts with 9-DoF joint proprioception."
   highlights:
     - "Wrapped RDT as an RLinf policy with DDPM-based action generation and action-space extraction for LIBERO execution"
     - "Extended LIBERO env + RLinf I/O to include 9-DoF joint proprioception required by RDT (arm + gripper)"
-    - "Identified the key RL blocker: diffusion policies do not directly provide action log-probabilities required by PPO-style algorithms (implementation in progress)"
-  outcome: "Evaluation pipeline works with pretrained/fine-tuned RDT checkpoints on LIBERO; PPO-style RL fine-tuning is under development due to diffusion log-probability challenges."
+    - "Traced the mismatch between the diffusion sampler’s outputs and the action log probabilities required by RLinf’s PPO update."
+  outcome: "Checkpoint evaluation works with pretrained and fine-tuned RDT policies. I identified the missing action log probabilities needed for PPO updates."
   page: "/projects/rlinf-rdt/"
   links:
     code: "https://github.com/tj-chen-1209/RLinf-cl"

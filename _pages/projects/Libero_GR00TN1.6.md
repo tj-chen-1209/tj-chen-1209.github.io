@@ -1,5 +1,5 @@
 ---
-title: "Libero_GR00TN1.6 — Title Placeholder"
+title: "GR00T-N1.6 Fine-tuning on LIBERO"
 permalink: /projects/libero-grootn1.6/
 project_id: libero-grootn1.6
 ---

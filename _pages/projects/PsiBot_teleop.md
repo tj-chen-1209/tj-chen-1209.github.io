@@ -2,6 +2,7 @@
 title: "Exoskeleton-Glove Teleoperation for Dexterous Hands"
 permalink: /projects/psibot-dexterous-teleop/
 project_id: psibot-dexterous-teleop
+mathjax: false
 ---
 
 {% include project_header.html %}
@@ -16,12 +17,12 @@ During my **May–August 2026 internship at PsiBot**, I worked on exoskeleton-gl
 - Adapted optimization-based retargeting using **Pinocchio forward kinematics** and **NLopt SLSQP**, with fingertip and pinch objectives, joint constraints, and regularization.
 - Connected ROS2 glove inputs to RViz visualization and hardware command interfaces, including **Ruckig trajectory smoothing** and joint-limit handling for robot-hand commands.
 
-<h2 id="demos">Teleoperation Demos</h2>
+<h2 id="demos">Teleoperation Demo</h2>
 
 {% include video_gallery.html group="teleoperation" %}
 
 ## Related Prototype: Ego-View Video to Robot Motion
 
-See the separate [ego-view pipeline project](/projects/psibot-ego-view/) for the hand trajectory reconstruction and retargeting prototype. Its end-to-end integration was not completed by the end of the internship.
+In a separate [ego-view prototype](/projects/psibot-ego-view/), I explored how to recover hand trajectories from video without a glove.
 
 The internship implementation is maintained in a private repository.

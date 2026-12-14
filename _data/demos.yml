@@ -2,8 +2,9 @@
   width: 1280
   height: 720
   group: teleoperation
-  title: "Dexterous-Hand Teleoperation"
-  description: "Exoskeleton-glove control of a multi-DoF dexterous hand in a hand-only setup."
+  title: "Dexterous hand teleoperation"
+  description: "The robot hand mirrors finger movements captured by the exoskeleton glove."
+  preview: /assets/videos/psibot-hand-teleoperation-preview.mp4
   video: /assets/videos/psibot-hand-teleoperation.mp4
   poster: /assets/videos/psibot-hand-teleoperation.jpg
 
@@ -11,7 +12,8 @@
   width: 720
   height: 1280
   group: vla
-  title: "VLA Deployment at PsiBot"
-  description: "A demo from my work on deploying a vision-language-action (VLA) model at PsiBot."
+  title: "VLA material sorting"
+  description: "At PsiBot, I deployed a VLA policy that picks up and moves parcels."
+  preview: /assets/videos/psibot-vla-deployment-preview.mp4
   video: /assets/videos/psibot-vla-deployment.mp4
   poster: /assets/videos/psibot-vla-deployment.jpg

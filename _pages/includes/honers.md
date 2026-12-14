@@ -1,10 +1,10 @@
 <h2 id="-awards" class="home-section-title">Honors &amp; Awards</h2>
 
-- **2026**: HIT Special Scholarship (University-level)
-- **2025.09**: 2024-2025 HIT National Special Scholarship
-- **2025.08:** 2025 World Humanoid Robot Games–Competition Silver Medal
-- **2025.03:** 2024-2025 HIT Excellent Student Worker
-- **2024.08:** National First Prize and Ranked Second in National University Students Intelligent Car Race
-- **2024.08:** National Second Prize and Patent Publication(second inventor) in China University Intelligent Robot Creative Competition
-- **2024.07:** National College Student Innovation and Entrepreneurship Project
-- **others:** Outstanding student(2022-2023,2023-2024),Second Prize Scholarship(2022-2023,2023-2024,2024-2025)
+- **2026** — HIT Special Scholarship (university level)
+- **Sep 2025** — HIT National Special Scholarship (2024–2025)
+- **Aug 2025** — Silver Medal in Material Sorting, World Humanoid Robot Games
+- **Mar 2025** — HIT Excellent Student Worker (2024–2025)
+- **Aug 2024** — National First Prize (second overall), National University Students Intelligent Car Race
+- **Aug 2024** — National Second Prize, China University Intelligent Robot Creative Competition, and patent publication (second inventor)
+- **Jul 2024** — National College Student Innovation and Entrepreneurship Project
+- **Other honors** — Outstanding Student (2022–2023, 2023–2024) and Second Prize Scholarship (2022–2023, 2023–2024, 2024–2025)
