@@ -30,8 +30,7 @@ layout: compress
     <div class="page__footer">
       <footer>
         <div class="page__footer-copyright">
-          <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}. All rights reserved.</p>
-          <p><a href="https://beian.miit.gov.cn" target="_blank">津ICP备2023005601号-1</a></p>
+          <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name | replace: '<br>', ' ' | strip_html }}. All rights reserved.</p>
         </div>
       </footer>
     </div>

@@ -3,14 +3,11 @@ main:
   - title: "About Me"
     url: "/#about-me"
 
-  - title: "Experience"
-    url: "/#-internships"
-
   - title: "Projects"
     url: "/#-projects"
 
-  - title: "Demos"
-    url: "/#-demos"
+  - title: "Experience"
+    url: "/#-internships"
 
   - title: "Research"
     url: "/#-publications"

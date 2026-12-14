@@ -2,13 +2,14 @@
 title: "Ego-View Video-to-Robot Pipeline (Prototype)"
 permalink: /projects/psibot-ego-view/
 project_id: psibot-ego-view
+mathjax: false
 ---
 
 {% include project_header.html %}
 
-## Research Motivation
+## Reconstructing motion from a moving camera
 
-Egocentric video could provide human manipulation examples for robot learning. This project explored a pipeline from a single ego-view RGB video to world-frame hand trajectories, followed by robot-motion retargeting and simulation replay.
+In first-person video, a hand can move across the image even when it is stationary in the room. To use this footage for robot demonstrations, I needed to separate hand motion from camera motion and recover distances at a consistent scale.
 
 ## My Work
 
@@ -16,8 +17,8 @@ Egocentric video could provide human manipulation examples for robot learning. T
 - Worked on coordinate alignment and retargeting human hand trajectories to robot motion.
 - Worked on MuJoCo replay to inspect retargeted motion.
 
-## Status and Scope
+## Prototype scope
 
-This was a **prototype developed during my May–August 2026 PsiBot internship**. The **end-to-end integration remained incomplete** at the end of the internship. It is not presented as a completed robot-learning data pipeline, and no downstream training result is claimed.
+During my PsiBot internship I worked on reconstruction, retargeting and replay as separate components. Connecting them into a single workflow and validating the resulting demonstrations for policy training remain open steps.
 
 The implementation is maintained in a private repository. My related [exoskeleton-glove teleoperation project](/projects/psibot-dexterous-teleop/) is described separately.

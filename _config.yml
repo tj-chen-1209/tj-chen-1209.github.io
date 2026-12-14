@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Siqi Chen / Ice"
-description              : "Master’s student at HIT working on dexterous manipulation and robot learning. Seeking RA or research internship opportunities in 2027."
+description              : "HIT master’s student seeking a 2027 research assistant position or research internship in robotics. Available immediately for at least six months."
 repository               : "tj-chen-1209/tj-chen-1209.github.io"
 google_scholar_stats_use_cdn : true
 
@@ -19,7 +19,7 @@ google_scholar_stats_use_cdn : true
 author:
   name             : "Siqi Chen<br> 陈思齐"
   avatar           : "/images/profile.png"
-  bio              : "Master student @ HIT<br> Researcher @ AIUS(HIT)<br> Bachelor @ HIT"
+  bio              : "Master’s student at HIT<br>Researcher at AIUS (HIT)<br>B.Eng. from HIT"
   location         : "Harbin, China"
   employer         : "HIT"
   pubmed           : 
