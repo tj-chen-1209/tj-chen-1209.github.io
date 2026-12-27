@@ -6,5 +6,5 @@
     <span class="project-status">Under Review</span>
   </div>
   <p>ResMerge adapts a frozen robot policy to new tasks by learning corrections through reinforcement learning and merging compatible corrections to save storage.</p>
-  <p>I ran small-model ablations on <strong>LIBERO-Object</strong> using one RTX 4090, wrote scripts to aggregate and plot the results, and created the overview and method figures.</p>
+  <p>I ran continual adaptation ablations on <strong>LIBERO-Object</strong> and wrote scripts to automate evaluation and aggregate the results.</p>
 </article>

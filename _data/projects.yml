@@ -40,18 +40,18 @@
 - id: libero-grootn1.6
   featured: true
   summary: "I fine-tuned the projector and diffusion decoder of GR00T-N1.6 (3B), keeping the vision encoder and language model frozen."
-  result_summary: "97.8% success across four LIBERO suites (782 of 800 episodes). I released all four checkpoints."
+  result_summary: "97.8% success (782/800 episodes) across 40 tasks, with perfect scores on 31. NVIDIA’s baseline was 97.0%."
   title: "GR00T-N1.6 Fine-tuning on LIBERO"
   subtitle: "3B VLA model · PEFT training · 97.8% avg success"
   period: "2026"
   role: "End-to-end fine-tuning + evaluation infrastructure"
   keywords: ["VLA", "Language-conditioned Manipulation", "LIBERO", "GR00T-N1.6"]
-  one_liner: "Fine-tuned NVIDIA GR00T-N1.6 (3B VLA) on four LIBERO suites with a parameter-efficient recipe (train projector + diffusion decoder, freeze vision/LLM), and achieved 97.8% average success (782/800) with released, benchmark-validated checkpoints."
+  one_liner: "I fine-tuned the projector and diffusion decoder of GR00T-N1.6 (3B) and released a checkpoint for each of the four LIBERO suites."
   highlights:
     - "Parameter-efficient training: froze vision encoder + LLM, trained projector + diffusion decoder (~40% trainable params)"
     - "Config-driven parallel evaluation (5 envs) with automatic video recording and CSV summaries"
     - "Released 4 validated fine-tuned checkpoints on HuggingFace (Spatial/Object/Goal/LIBERO-10)"
-  outcome: "97.8% success (782/800 episodes) across 4 LIBERO suites; +0.8% over the published baseline under the same evaluation protocol."
+  outcome: "97.8% success (782/800 episodes) across 40 tasks, with perfect scores on 31. NVIDIA’s baseline was 97.0%."
   page: "/projects/libero-grootn1.6/"
   links:
     code: "https://github.com/tj-chen-1209/Libero_GR00T"
@@ -60,8 +60,8 @@
 
 - id: libero-rdt
   featured: true
-  summary: "I compared full fine-tuning with LoRA for the Robotics Diffusion Transformer (RDT) on LIBERO. Caching T5-XXL instruction embeddings sped up training by about 30%."
-  result_summary: "Full fine-tuning achieved 76–94% success on Spatial, Object and Goal, and 38% on Long. LoRA peaked at about 20%."
+  summary: "I compared full fine-tuning with LoRA on LIBERO and tested how diffusion steps and action chunk length affected success rates."
+  result_summary: "Full fine-tuning achieved 76–94% success on Spatial, Object and Goal. LoRA peaked at about 20%. On an A100, inference took about 375 ms per step (69% of evaluation time)."
   title: "RDT Fine-tuning on LIBERO"
   subtitle: "Language-conditioned manipulation (Full FT vs LoRA)"
   period: "2025"
@@ -72,7 +72,7 @@
     - "Implemented LIBERO HDF5 → RDT input pipeline (state/action remapping, SigLIP-style image preprocessing, augmentation)"
     - "Added T5-XXL language embedding caching to avoid repeated encoding (~30% training speedup)"
     - "Full fine-tuning reached 76–94% on Spatial, Object and Goal, and 38% on Long. LoRA peaked at about 20%."
-  outcome: "Identified practical bottlenecks and levers: inference dominates evaluation time (~375 ms/step, ~69%), and diffusion steps (H) + action chunk length (N) significantly affect success rate."
+  outcome: "On an A100, inference took about 375 ms per step (69% of evaluation time). I also tested how diffusion steps and action chunk length affected success rates."
   page: "/projects/libero-rdt/"
   links:
     code: "https://github.com/tj-chen-1209/Libero_RDT"
@@ -83,7 +83,7 @@
   featured: false
   status: "Evaluation Ready · Bottleneck Analysis"
   summary: "I ran LIBERO rollouts in RLinf with RDT checkpoints, 9-DoF joint proprioception and diffusion-based action sampling."
-  result_summary: "I traced the PPO bottleneck to the sampler. It returns actions without the log probabilities RLinf needs to compute the policy ratio."
+  result_summary: "RDT’s DDPM sampler makes it intractable to compute the marginal action log probabilities that RLinf needs for online PPO updates."
   title: "RDT Integration into RLinf"
   subtitle: "Checkpoint evaluation and PPO bottleneck analysis"
   period: "2026"
@@ -94,7 +94,7 @@
     - "Wrapped RDT as an RLinf policy with DDPM-based action generation and action-space extraction for LIBERO execution"
     - "Extended LIBERO env + RLinf I/O to include 9-DoF joint proprioception required by RDT (arm + gripper)"
     - "Traced the mismatch between the diffusion sampler’s outputs and the action log probabilities required by RLinf’s PPO update."
-  outcome: "Checkpoint evaluation works with pretrained and fine-tuned RDT policies. I identified the missing action log probabilities needed for PPO updates."
+  outcome: "I evaluated pretrained and fine-tuned checkpoints and traced the difficulty with online PPO updates to computing marginal action log probabilities under RDT’s DDPM sampler."
   page: "/projects/rlinf-rdt/"
   links:
     code: "https://github.com/tj-chen-1209/RLinf-cl"

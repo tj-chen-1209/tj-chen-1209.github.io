@@ -1,19 +1,16 @@
-# CV source
+# 2027 research CV
 
-`main.tex` is the editable LaTeX source for the 2027 RA / research internship CV.
-It retains the original resume template and can be uploaded to the existing
-Overleaf project. The Overleaf-hosted copy must be synced separately.
+The homepage links to the one-page, general-purpose CV at
+[assets/resume_2027.pdf](../assets/resume_2027.pdf).
+Edit [main.tex](main.tex) and compile with XeLaTeX in Overleaf or run
+`tectonic main.tex` in this directory. Check that the output fits one A4 page
+and that the links work before copying `main.pdf` to `../assets/resume_2027.pdf`.
+Older PDFs are historical versions.
 
-Compile with pdfLaTeX (Overleaf) or Tectonic:
+## Tailor a copy for a lab
 
-```sh
-tectonic main.tex
-```
+Change only the text of `\ResearchInterests` near the top of a copy of
+`main.tex`. Keep the website PDF general. Either of these lines fits the template.
 
-After rendering and checking both pages, copy `main.pdf` to
-`../assets/resume_2027.pdf`. The homepage links to that PDF from
-`_pages/includes/intro.md`. Older PDF filenames are historical versions.
-
-Keep facts consistent with `_data/internships.yml`, `_data/projects.yml`, and
-the homepage. In particular, ResMerge is listed as `Under Review` without a
-conference affiliation, and the ego-view pipeline is described as incomplete.
+- **Dexterous manipulation** — Dexterous manipulation, compliant control, and RL for contact-rich tasks.
+- **VLA research** — VLA fine-tuning and evaluation, imitation learning, and dexterous manipulation.

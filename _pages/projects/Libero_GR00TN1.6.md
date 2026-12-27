@@ -9,7 +9,7 @@ project_id: libero-grootn1.6
 ## TL;DR
 - **Problem:** Fine-tuning large vision-language-action (VLA) models on language-conditioned manipulation benchmarks requires careful embodiment mapping, scalable training, and reliable evaluation.
 - **Method:** Reuse end-to-end fine-tuning pipeline for **NVIDIA GR00T-N1.6 (3B)** on **LIBERO**, using a parameter-efficient strategy (freeze vision + LLM; train projector + diffusion decoder), **DeepSpeed ZeRO-2**, and a config-driven parallel evaluation system with video recording.
-- **Result:** Achieved **97.8% average success** (782/800 episodes) across **40 tasks from 4 LIBERO suites**, surpassing the published baseline by **+0.8%** under the same evaluation protocol. Released **4 validated checkpoints** on HuggingFace.
+- **Result:** Achieved **97.8% average success** (782/800 episodes) across **40 tasks from 4 LIBERO suites**, with perfect scores on 31 tasks. Released **4 validated checkpoints** on Hugging Face.
 
 ## Overview
 This project demonstrates a full workflow to adapt **GR00T-N1.6** (a 3B-parameter vision-language-action model) to **LIBERO** language-conditioned manipulation tasks.  
@@ -73,8 +73,5 @@ Published four benchmark-validated fine-tuned checkpoints on HuggingFace:
 - **Goal:** 97.0% (194/200), checkpoint-40000
 - **LIBERO-10:** 95.5% (191/200), checkpoint-20000
 
-### Baseline comparison (published vs mine)
-Under the same evaluation protocol:
-- **Mine:** 97.8% average
-- **Published baseline:** 97.0% average
-- **Delta:** **+0.8% average**
+### Baseline comparison
+My checkpoints succeeded in **782 of 800 episodes (97.8%)**. [NVIDIA’s GR00T-N1.6 baseline](https://github.com/NVIDIA/Isaac-GR00T/blob/n1d6/examples/LIBERO/README.md#libero-evaluation-benchmark-result) succeeded in **776 of 800 (97.0%)** across the same four suites.

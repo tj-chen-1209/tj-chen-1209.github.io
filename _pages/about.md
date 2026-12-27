@@ -1,7 +1,7 @@
 ---
 permalink: /
 title: ""
-excerpt: "HIT master’s student seeking a 2027 research assistant position or research internship in robotics. Available immediately for at least six months."
+excerpt: "Siqi Chen studies human–robot interaction and robot learning at HIT. Available for a full-time onsite RA role or internship for 6–12 months starting Feb/Mar 2027."
 mathjax: false
 author_profile: true
 redirect_from: 
