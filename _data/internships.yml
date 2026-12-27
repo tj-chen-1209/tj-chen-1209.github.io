@@ -17,7 +17,8 @@
     - "/images/logos/pku.png"
     - "/images/logos/psibot.png"
   bullets:
-    - "Supported embodied robotics research through system integration, experiment tooling, and training/evaluation workflows."
+    - "Built an end-to-end pipeline to train RDT on LIBERO HDF5 demonstrations with DeepSpeed ZeRO-2 and automated failure logging."
+    - "Cached T5-XXL instruction embeddings to speed up training by about 30%."
 
 - org: "Standard Robots"
   location: "Shenzhen, China"

@@ -1,258 +1,113 @@
-%-------------------------
-% Resume in Latex
-% Author : Jake Gutierrez
-% Based off of: https://github.com/sb2nov/resume
-% License : MIT
-%------------------------
+% Siqi Chen | One-page research CV. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,a4paper]{article}
 
-\documentclass[letterpaper,11pt]{article}
+% For a specific lab, change only this line. Keep the general version for the website.
+\providecommand{\ResearchInterests}{Human--robot interaction, dexterous manipulation, robot learning (VLA/RL), and~wearable~teleoperation~interfaces.}
 
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
-\usepackage[english]{babel}
-\usepackage{tabularx}
-\ifdefined\pdfglyphtounicode
+\usepackage[hmargin=0.64in,vmargin=0.53in]{geometry}
+\usepackage{xcolor,iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{tgtermes,tgheros}
   \input{glyphtounicode}
-\fi
-
-
-%----------FONT OPTIONS----------
-% sans-serif
-% \usepackage[sfdefault]{FiraSans}
-% \usepackage[sfdefault]{roboto}
-% \usepackage[sfdefault]{noto-sans}
-% \usepackage[default]{sourcesanspro}
-
-% serif
-% \usepackage{CormorantGaramond}
-% \usepackage{charter}
-
-
-\pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
-
-\urlstyle{same}
-
-\raggedbottom
-\raggedright
-\setlength{\tabcolsep}{0in}
-
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
-
-% Ensure that generate pdf is machine readable/ATS parsable
-\ifdefined\pdfgentounicode
   \pdfgentounicode=1
+\else
+  \usepackage{fontspec}
+  \defaultfontfeatures{Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+    ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Ligatures={TeX,NoCommon}}
+  \setmainfont{texgyretermes}
+  \setsansfont{texgyreheros}
 \fi
+\definecolor{ink}{HTML}{1C2731}
+\definecolor{navy}{HTML}{153C54}
+\definecolor{link}{HTML}{006880}
+\definecolor{muted}{HTML}{41586B}
+\definecolor{hairline}{HTML}{A9C0CA}
+\usepackage[unicode,colorlinks=true,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Siqi Chen | Research CV},pdfauthor={Siqi Chen},
+  pdfsubject={Human-robot interaction, dexterous manipulation, robot learning (VLA/RL), and wearable teleoperation interfaces | Feb/Mar 2027}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\raggedbottom
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 
-%-------------------------
-% Custom commands
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
-}
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeSubSubheading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeProjectHeading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & #2 \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
-
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-
-%-------------------------------------------
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+\newcommand{\sectionline}[1]{%
+  \par\addvspace{12pt}%
+  \noindent{\color{navy}\sffamily\bfseries\fontsize{11.7}{14}\selectfont #1}%
+  \hspace{9pt}{\color{hairline}\leaders\hrule height 3.6pt depth -3.05pt\hfill}\null
+  \par\nobreak\addvspace{4.5pt}}
+\newcommand{\dated}[2]{%
+  #1\hfill\mbox{\color{muted}\fontsize{10.4}{12}\selectfont #2}\par}
+\newcommand{\entry}[2]{%
+  \par\addvspace{7pt}\dated{{\fontsize{11.6}{13.5}\selectfont #1}}{#2}\nobreak}
+\newcommand{\point}[1]{%
+  \par\addvspace{2pt}\begingroup
+  \fontsize{10.4}{13.6}\selectfont
+  \hangindent=12pt\hangafter=1
+  \makebox[12pt][l]{\hspace{1pt}\color{navy}\textbullet}#1\par\endgroup}
+\newcommand{\field}[2]{%
+  \hangindent=100pt\hangafter=1
+  \makebox[100pt][l]{\sffamily\fontsize{9.3}{12}\selectfont\bfseries\color{navy}#1}#2\par}
+\newcommand{\divider}{\hspace{6pt}{\color{hairline}\textbar}\hspace{6pt}}
+\newcommand{\demo}[2]{\mbox{\href{#1}{\underline{#2}}}}
+\newcommand{\site}{https://tj-chen-1209.github.io}
 
 \begin{document}
+\color{ink}\fontsize{11}{13.6}\selectfont
+{\fontsize{27}{29}\selectfont\bfseries\color{navy}Siqi Chen}\hfill
+{\fontsize{10.5}{12}\selectfont
+  \href{mailto:25s104093@stu.hit.edu.cn}{25s104093@stu.hit.edu.cn}\divider
+  \href{\site/}{Homepage}\divider
+  \href{https://github.com/tj-chen-1209}{GitHub}}\par
+\vspace{8pt}
+\field{Research Interests}{\ResearchInterests}
+\field{Availability}{Full-time onsite research assistant / intern for \textbf{6--12 months} starting \textbf{Feb/Mar 2027}.}
 
-%----------HEADING----------
-% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
-%   \textbf{\href{http://sourabhbajaj.com/}{\Large Sourabh Bajaj}} & Email : \href{mailto:sourabh@sourabhbajaj.com}{sourabh@sourabhbajaj.com}\\
-%   \href{http://sourabhbajaj.com/}{http://www.sourabhbajaj.com} & Mobile : +1-123-456-7890 \\
-% \end{tabular*}
+\sectionline{Education}
+\dated{\textbf{Harbin Institute of Technology (HIT)}}{Harbin, China}
+\dated{\textbf{M.Eng.} in Control Theory and Control Engineering}{Sep 2025 -- Jun 2028}
+\hspace*{12pt}Key Laboratory of Autonomous Intelligent Unmanned Systems\par
+\vspace{2pt}
+\dated{\textbf{B.Eng.}, School of Instrumentation Science and Engineering}{Sep 2021 -- Jun 2025}
+\hspace*{12pt}Overall average \textbf{91.21/100} (\textbf{Top 15\%})\divider CET-6: 507\par
 
-\begin{center}
-    \textbf{\Huge \scshape Siqi Chen} \\ \vspace{1pt}
-    \small \href{mailto:chentingjia1209@163.com}{\underline{chentingjia1209@163.com}} $|$
-    \href{https://github.com/tj-chen-1209}{\underline{github.com/tj-chen-1209}} $|$
-    \href{https://tj-chen-1209.github.io}{\underline{tj-chen-1209.github.io}}
-\end{center}
+\sectionline{Research \& Engineering Experience}
+\entry{\textbf{PsiBot}\divider\textit{Robotics Engineering Intern}}{May 2026 -- Aug 2026}
+\point{Used Pinocchio forward kinematics and NLopt to map fingertip positions and pinch gestures from an exoskeleton glove to the \textbf{20-DoF Wuji} and \textbf{21-DoF DH01} hands.}
+\point{Smoothed ROS 2 hand commands with Ruckig while enforcing joint limits. \demo{\site/projects/psibot-dexterous-teleop/\#demos}{Teleoperation demo}}
+\point{Trained a VLA policy for material sorting and deployed it on a dual-arm robot that repeatedly picked up and transferred parcels with a dexterous hand. \demo{\site/\#psibot-vla-deployment}{VLA demo}}
 
-\vspace{-6pt}
-\begin{center}
-\small \textbf{Seeking Research Assistant (RA) or research internship opportunities in 2027.}
-\end{center}
-\vspace{-10pt}
+\entry{\textbf{PKU--PsiBot Joint Lab}\divider\textit{Research Intern}}{Nov 2025 -- Feb 2026}
+\point{Built an end-to-end LIBERO HDF5-to-RDT training pipeline (DeepSpeed ZeRO-2) and automated failure logging.}
+\point{Cached T5-XXL instruction embeddings, speeding up training by \textbf{about 30\%}.}
 
-{\small\textbf{Research interests:} Dexterous manipulation, robot learning, vision-language-action models, and reinforcement learning for robot control.\par}
+\entry{\textbf{Standard Robots}\divider\textit{Embodied AI Intern}}{Jul 2025 -- Sep 2025}
+\point{Built teleoperation and data collection tools to record robot demonstrations for imitation learning.}
+\point{Diagnosed and resolved electrical bus faults on \textbf{DARWIN-01} and developed robot software on \textbf{NVIDIA Jetson}.}
 
-%-----------EDUCATION-----------
-\section{Education}
-  \resumeSubHeadingListStart
+\sectionline{Selected Research Projects}
+\entry{\textbf{Vision-Language-Action Policy Fine-Tuning \& Evaluation on LIBERO}}{2026}
+\point{Fine-tuned the projector and diffusion decoder of \textbf{GR00T-N1.6 (3B)} with the vision encoder frozen.}
+\point{Achieved \textbf{97.8\%} average success (782/800, 100\% on 31/40 tasks; \href{https://github.com/NVIDIA/Isaac-GR00T/blob/n1d6/examples/LIBERO/README.md\#libero-evaluation-benchmark-result}{official baseline: 97.0\%}) across 40 simulated tasks.}
+\point{Released four suite-specific checkpoints on Hugging Face. \demo{\site/projects/libero-grootn1.6/}{Results and code}}
 
-    \resumeSubheading
-      {Harbin Institute of Technology (HIT)}{Harbin, China}
-      {M.Eng. in Control Theory and Control Engineering (School of Astronautics)}{Sep 2025 -- Present}
+\entry{\textbf{Robotics Diffusion Transformer (RDT) Fine-Tuning \& RLinf Integration}}{2025 -- 2026}
+\point{Full fine-tuning achieved \textbf{76--94\%} success on Spatial, Object, and Goal, compared with \textbf{about 20\%} for LoRA.}
+\point{Profiled rollout latency on an A100. Inference took \textbf{\textasciitilde{}375 ms/step} (69\% of evaluation time). Analyzed how diffusion~steps and action chunk length affected success rates. \demo{\site/projects/libero-rdt/}{Results}}
+\point{Integrated RDT checkpoint evaluation into \href{\site/projects/rlinf-rdt/}{RLinf}. Found that RDT's DDPM sampler lacks the tractable marginal action log-probabilities required for online PPO updates.}
 
+\entry{\textbf{ResMerge} {\small\color{muted}[Under Review]}\divider\textit{Continual adaptation of robot policies via residual learning and merging}}{2026}
+\point{Conducted continual-adaptation ablations on LIBERO-Object \mbox{and built automated evaluation and result-aggregation scripts.}}
 
-    \resumeSubheading
-      {Harbin Institute of Technology (HIT)}{Harbin, China}
-      {B.Eng. (School of Astronautics)}{Sep 2021 -- Jun 2025}
-      \resumeItemListStart
-        \resumeItem{GPA: 91.21/100 (overall rank: top 15\%).}
-        \resumeItem{Coursework: Calculus (98), Linear Algebra (96), Probability \& Statistics (94), Automatic Control Theory (95.8).}
-        \resumeItem{English: CET-6 507.}
-      \resumeItemListEnd
+\sectionline{Selected Honors}
+\dated{HIT Special Scholarship}{2026}
+\dated{\textbf{Silver Medal}, World Humanoid Robot Games, Material Sorting (operator and algorithm developer)}{2025}
+\dated{\textbf{National First Prize}, National University Students Intelligent Car Race (2nd Overall Nationwide)}{2024}
 
-  \resumeSubHeadingListEnd
-
-%-----------PUBLICATIONS-----------
-\section{Research Manuscript}
-  \resumeSubHeadingListStart
-
-    \resumeSubheading
-      {ResMerge}{Under Review}
-      {Fourth author}{}
-      \resumeItemListStart
-        \resumeItem{Conducted small-model ablation experiments on LIBERO-Object under a single RTX 4090 setup; implemented evaluation scripts for result aggregation and plotting.}
-        \resumeItem{Created core paper figures (teaser and method diagram) to improve clarity of the submission.}
-      \resumeItemListEnd
-
-  \resumeSubHeadingListEnd
-
-%-----------EXPERIENCE-----------
-\section{Experience}
-  \resumeSubHeadingListStart
-
-    \resumeSubheading
-      {PsiBot}{}
-      {Robotics Engineering Intern}{May 2026 -- Aug 2026}
-      \resumeItemListStart
-        \resumeItem{Developed exoskeleton-glove teleoperation and motion retargeting for multi-DoF dexterous hands, including Wuji (20 DoF) and DH01 (21 DoF).}
-        \resumeItem{Integrated ROS2 glove inputs, kinematic retargeting with joint constraints, RViz visualization, and trajectory smoothing for hardware commands.}
-        \resumeItem{Prototyped an ego-view video-to-robot pipeline for hand trajectory reconstruction and motion retargeting; end-to-end integration remained incomplete at the end of the internship.}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {PKU--PsiBot Joint Lab}{Beijing, China}
-      {Research Intern}{Nov 2025 -- Feb 2026}
-      \resumeItemListStart
-        \resumeItem{Delivered project-oriented engineering support for embodied robotics research, including system integration and experiment tooling.}
-        \resumeItem{Implemented and maintained training/evaluation workflows; improved reproducibility and iteration speed for benchmark experiments.}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {Standard Robots}{Shenzhen, China}
-      {Embodied AI Intern}{Jul 2025 -- Sep 2025}
-      \resumeItemListStart
-        \resumeItem{Built robot teleoperation and data collection workflows; produced structured logs for downstream learning or debugging.}
-        \resumeItem{Participated in debugging DARWIN-01 electrical bus issues and contributed to NVIDIA Jetson-based development; gained hands-on understanding of the full robot system stack.}
-      \resumeItemListEnd
-
-  \resumeSubHeadingListEnd
-
-%-----------PROJECTS-----------
-\newpage
-\section{Selected Projects}
-  \resumeSubHeadingListStart
-
-    \resumeProjectHeading
-      {\textbf{Exoskeleton-Glove Teleoperation for Dexterous Hands} $|$ \emph{ROS2, Retargeting}}{2026}
-      \resumeItemListStart
-        \resumeItem{Mapped exoskeleton-glove motion to Wuji (20 DoF) and DH01 (21 DoF) hands, bridging human and robot hand kinematics.}
-        \resumeItem{Adapted optimization-based retargeting using Pinocchio forward kinematics and NLopt SLSQP, with fingertip and pinch objectives, joint constraints, and regularization.}
-        \resumeItem{Connected ROS2 glove inputs to RViz and hardware command interfaces; integrated Ruckig trajectory smoothing and joint-limit handling for robot-hand control.}
-      \resumeItemListEnd
-
-    \resumeProjectHeading
-      {\textbf{Ego-View Video-to-Robot Pipeline (Prototype)} $|$ \emph{Hand Trajectories, MuJoCo}}{2026}
-      \resumeItemListStart
-        \resumeItem{Prototyped world-frame bimanual hand trajectory reconstruction from egocentric RGB video, combining hand pose estimation, camera tracking, and metric depth.}
-        \resumeItem{Worked on robot-motion retargeting and MuJoCo replay; end-to-end integration remained incomplete at internship handoff.}
-      \resumeItemListEnd
-
-    \resumeProjectHeading
-      {\textbf{GR00T-N1.6 Fine-tuning on LIBERO} $|$ \emph{DeepSpeed ZeRO-2, BF16, LIBERO, VLA}}{2026}
-      \resumeItemListStart
-        \resumeItem{Fine-tuned NVIDIA GR00T-N1.6 (3B VLA) on LIBERO (4 suites, 40 tasks) using an end-to-end training and evaluation pipeline.}
-        \resumeItem{Applied a parameter-efficient recipe: froze vision encoder and LLM; trained the projector and diffusion decoder (\(\sim\)40\% trainable parameters).}
-        \resumeItem{Achieved 97.8\% average success (782/800 episodes) and released 4 benchmark-validated checkpoints on HuggingFace.}
-      \resumeItemListEnd
-
-    \resumeProjectHeading
-      {\textbf{RDT Fine-tuning and RLinf Integration} $|$ \emph{LIBERO, Diffusion Policies}}{2025--2026}
-      \resumeItemListStart
-        \resumeItem{Built supervised fine-tuning and evaluation workflows on LIBERO; cached T5-XXL instruction embeddings to improve training throughput by \(\sim\)30\%.}
-        \resumeItem{Compared full fine-tuning (76--94\% success, suite-dependent) with LoRA (\(\sim\)20\%); profiled automated checkpoint evaluation.}
-        \resumeItem{Integrated RDT checkpoint evaluation into RLinf with 9-DoF joint proprioception. PPO-style fine-tuning remained incomplete because diffusion action log-probabilities were not yet supported.}
-      \resumeItemListEnd
-
-  \resumeSubHeadingListEnd
-
-
-
-%-----------TECHNICAL SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Learning \& Embodied AI}{: Reinforcement Learning, Imitation Learning, Diffusion Policies, VLA fine-tuning, Benchmarking \& Ablations} \\
-     \textbf{Robotics}{: ROS2, dexterous-hand teleoperation, motion retargeting, trajectory smoothing, data logging, LIBERO, RViz/MoveIt2} \\
-     \textbf{ML/Systems}{: PyTorch, DeepSpeed, CUDA, distributed training/evaluation, wandb} \\
-     \textbf{Programming}{: Python, C++, Linux, Git}
-    }}
- \end{itemize}
-
- 
-%-----------AWARDS-----------
-\section{Awards}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Silver Medal, 2025 World Humanoid Robot Games (Material Sorting Track)}{}{Operator \& Algorithm Developer}{Aug 2025}
-  \resumeSubHeadingListEnd
-
-%-------------------------------------------
+\sectionline{Technical Skills}
+\field{Robotics \& Sim}{ROS 2, MoveIt 2, Pinocchio, NLopt, Ruckig, MuJoCo, LIBERO}
+\field{ML \& Systems}{Python, C++, PyTorch, DeepSpeed, CUDA, Linux, NVIDIA Jetson}
 \end{document}
